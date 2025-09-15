@@ -1,0 +1,16 @@
+name: build script for hello.c  name of this workflow
+on:  when to execute (push to main)
+push:
+branches: [ "main" ]  watch the spacing here
+jobs:
+build:  a build job
+runs-on: ubuntu-latest  using ubuntu
+steps:
+- uses: actions/checkout@v4  check out the repo
+- name: build hello  subtask name
+run: gcc -o hello hello.c  compile command
+- name: upload binary  subtask name
+uses: actions/upload-artifact@v4  this is an upload task
+with:
+name: Hello World  artifact name
+path: ./hello
